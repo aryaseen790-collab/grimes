@@ -148,6 +148,7 @@ nav .btn{height:46px;padding:0 20px;font-size:15px}
 #storm{height:160vh}
 .storm-pin{position:sticky;top:0;height:100vh;overflow:hidden;color:#fff}
 .storm-pin .ph{position:absolute;inset:0;clip-path:inset(16% 22% 16% 22% round 34px)}
+@media(max-width:820px){.storm-pin .ph{clip-path:inset(10% 4% 10% 4% round 24px)}.storm-copy{left:calc(var(--pad) + 4vw);right:calc(var(--pad) + 4vw)}}
 .storm-pin .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
 .storm-pin .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,13,.82),rgba(8,20,13,.12) 66%)}
 .storm-copy{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
@@ -221,7 +222,7 @@ nav .btn{height:46px;padding:0 20px;font-size:15px}
 .ct-step h3 .ln span{display:block}
 .ct-step p{font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:rgba(255,255,255,.86);max-width:38ch;margin-top:18px;opacity:0}
 .ct-step .btn{margin-top:26px;opacity:0}
-@media(max-width:820px){.ct-num{font-size:24vh;top:130px;bottom:auto;right:var(--pad)}.ct-head{top:150px;max-width:55%}.ct-bars div{font-size:12px}.ct-shade{background:linear-gradient(0deg,rgba(6,16,10,.9) 10%,rgba(6,16,10,.25) 65%),linear-gradient(180deg,rgba(6,16,10,.6),transparent 30%)}}
+@media(max-width:820px){.ct-num{font-size:min(24vh,150px);top:126px;bottom:auto;right:var(--pad)}.ct-head{display:none}.ct-step h3{font-size:clamp(44px,12.5vw,66px)}.ct-step p{font-size:16px}.ct-step .tag{margin-bottom:14px}.ct-txt{bottom:6vh}.ct-bars div{font-size:12px}.ct-shade{background:linear-gradient(0deg,rgba(6,16,10,.9) 10%,rgba(6,16,10,.25) 65%),linear-gradient(180deg,rgba(6,16,10,.6),transparent 30%)}}
 
 /* ---------- reviews ---------- */
 #reviews{padding:150px 0 120px;overflow:hidden}
@@ -239,13 +240,43 @@ nav .btn{height:46px;padding:0 20px;font-size:15px}
 .promises b{font-size:20px;font-weight:700;letter-spacing:-.01em;display:block}
 .promises span{font-size:15px;color:var(--mute);line-height:1.5}
 
-/* ---------- map ---------- */
+/* ---------- map: dark, tilted, searchable ---------- */
 #area{padding:40px 0 150px}
-.mapwrap{position:relative;height:min(88vh,860px);overflow:hidden;border-radius:34px;background:#d9e0d0;margin-top:50px}
-.mapinner{position:absolute;inset:0;will-change:transform}
-.mapinner canvas,.mapinner svg{position:absolute;inset:0;width:100%;height:100%}
-.town text{font-family:var(--font);font-size:15px;font-weight:600;fill:var(--pine)}
-.maptag{position:absolute;left:20px;bottom:20px;padding:14px 18px;border-radius:18px;background:rgba(246,248,242,.88);backdrop-filter:blur(10px);font-size:15px;line-height:1.5;max-width:300px}
+.mapcard{position:relative;margin-top:50px;border-radius:34px;overflow:hidden;background:#0c1d14;height:min(88vh,880px);color:#fff}
+.mapstage{position:absolute;inset:0;perspective:1600px;perspective-origin:60% 30%}
+.maptilt{position:absolute;inset:0;transform-origin:50% 70%;will-change:transform}
+.mapzoom{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.mapzoom canvas,.mapzoom svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#map .town{cursor:pointer;outline:none}
+#map .town text{font-family:var(--font);font-size:14px;font-weight:600;fill:rgba(233,239,226,.9);paint-order:stroke;stroke:#0c1d14;stroke-width:4px;transition:fill .3s}
+#map .town .dot{fill:#0c1d14;stroke:rgba(233,239,226,.85);stroke-width:2;transition:fill .3s,stroke .3s}
+#map .town:hover .dot,#map .town:focus .dot,#map .town.on .dot{fill:var(--hivis);stroke:var(--hivis)}
+#map .town.on text,#map .town:hover text,#map .town:focus text{fill:var(--hivis)}
+#map .route{fill:none;stroke:rgba(228,233,221,.2);stroke-width:1.2;stroke-dasharray:4 6;transition:stroke .4s,stroke-width .4s}
+#map .route.on{stroke:var(--hivis);stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 6px rgba(217,242,74,.8))}
+#map .ring{fill:none;stroke:rgba(217,242,74,.22);stroke-dasharray:2 9}
+#map .ringl{font-family:var(--font);font-size:12px;fill:rgba(217,242,74,.6)}
+#map .comet{fill:var(--hivis);filter:drop-shadow(0 0 5px rgba(217,242,74,.95))}
+.finder{position:absolute;left:24px;top:24px;width:min(380px,calc(100% - 48px));padding:26px;border-radius:26px;background:rgba(9,22,15,.74);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);z-index:2}
+.finder h3{font-size:clamp(28px,2.4vw,38px);margin-bottom:18px}
+.fbox{display:flex;gap:8px;padding:6px;border-radius:100px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.fbox input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font-family:var(--font);font-size:16px;padding:0 14px;outline:none}
+.fbox input::placeholder{color:rgba(255,255,255,.5)}
+.fbox .btn{height:46px;padding:0 20px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tchips button{all:unset;cursor:pointer;padding:7px 12px;border-radius:100px;font-size:13px;font-weight:600;background:rgba(255,255,255,.08);transition:background .3s,color .3s}
+.tchips button:hover,.tchips button.on{background:var(--hivis);color:var(--pine)}
+.tchips button:focus-visible{outline:2px solid var(--hivis)}
+.fres{margin-top:18px;font-size:16px;line-height:1.5;color:rgba(255,255,255,.82);min-height:3em}
+.fres b{color:var(--hivis)}
+.factions{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.factions .btn{height:48px;padding:0 20px;font-size:15px}
+.freset{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:3px}
+.freset[hidden]{display:none}
+.mapnote{position:absolute;right:22px;bottom:18px;font-size:13px;color:rgba(255,255,255,.55);z-index:2}
+@media(max-width:820px){.storm-pin .ph::after{background:linear-gradient(0deg,rgba(8,20,13,.88) 15%,rgba(8,20,13,.45) 60%,rgba(8,20,13,.3))}}
+#map .town.tiny text{display:none}#map .town.tiny.on text,#map .town.tiny:hover text,#map .town.tiny:focus text{display:block}
+@media(max-width:900px){.mapcard{height:auto;display:flex;flex-direction:column}.finder{position:relative;left:auto;top:auto;width:auto;margin:14px 14px 0}.mapstage{position:relative;height:min(64vh,560px)}.mapnote{position:relative;right:auto;bottom:auto;padding:0 18px 16px}}
 
 /* ---------- finale: zoom parallax ---------- */
 #finale{height:320vh;background:var(--lichen)}
@@ -692,7 +723,18 @@ html.fallback .h-shade{opacity:1;background:linear-gradient(0deg,rgba(8,20,13,.8
 <section id="area">
   <div class="wrap">
     <div class="shead" style="margin-bottom:0"><h2 class="display h2 split">Based in Lufkin, working across East Texas</h2><p class="lead">Locally owned and operated, serving Angelina, Nacogdoches, Polk, Trinity and Cherokee counties and the towns around them.</p></div>
-    <div class="mapwrap" id="mapwrap"><div class="mapinner" id="mapinner"><canvas id="mapTopo"></canvas><svg id="map" viewBox="0 0 1600 860" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of towns served around Lufkin"></svg></div><div class="maptag"><b>165 Westview Dr, Lufkin.</b> Rings mark every 16 miles from our yard.</div></div>
+    <div class="mapcard" id="mapwrap">
+      <div class="mapstage" id="mapStage"><div class="maptilt" id="mapTilt"><div class="mapzoom" id="mapZoom"><canvas id="mapTopo"></canvas><svg id="map" role="img" aria-label="Map of towns served around Lufkin"></svg></div></div></div>
+      <div class="finder">
+        <h3 class="display">Do we cover your town?</h3>
+        <form class="fbox" id="townForm"><input id="townIn" list="townList" placeholder="Type your town" autocomplete="off" aria-label="Your town"><button class="btn btn-hv" type="submit">Check</button></form>
+        <datalist id="townList"><option value="Lufkin"><option value="Nacogdoches"><option value="Diboll"><option value="Hudson"><option value="Huntington"><option value="Zavalla"><option value="Apple Springs"><option value="Corrigan"><option value="Groveton"><option value="Crockett"><option value="Lovelady"><option value="Grapeland"><option value="Alto"><option value="Rusk"><option value="Palestine"><option value="Woodville"><option value="Livingston"><option value="San Augustine"></datalist>
+        <div class="tchips" id="townChips"><button type="button">Nacogdoches</button><button type="button">Diboll</button><button type="button">Huntington</button><button type="button">Crockett</button><button type="button">Livingston</button></div>
+        <p class="fres" id="townRes">Our yard is at 165 Westview Dr, Lufkin. Pick a town to see the route from us to you.</p>
+        <div class="factions"><a class="btn btn-hv" href="tel:+19366355679">Call (936) 635-5679</a><button class="freset" id="townReset" type="button" hidden>Show all towns</button></div>
+      </div>
+      <p class="mapnote">Distances are straight-line and approximate. Rings every 16 miles.</p>
+    </div>
   </div>
 </section>
 
@@ -1044,13 +1086,13 @@ const ct={i:0,busy:null};
     if(ct.busy)ct.busy.progress(1);
     const A=slides[from],B=slides[to],dir=to>from?1:-1;
     slides.forEach(s=>{if(s!==A&&s!==B)s.className='pslide'});
-    B.className='pslide next';gsap.set(B.querySelectorAll('.half'),{x:0,y:0,rotate:0});
+    B.className='pslide next';gsap.set(B.querySelectorAll('.half'),{x:0,y:0,xPercent:0,yPercent:0,rotate:0});
     bars.forEach((b,k)=>b.classList.toggle('on',k===to));
     hideText(from);showText(to);
     // number flips
     gsap.timeline().to(num,{yPercent:-100*dir,duration:.35,ease:'power3.in'}).add(()=>{num.textContent=to+1}).fromTo(num,{yPercent:100*dir},{yPercent:0,duration:.6,ease:'expo.out'});
     const ha=A.querySelector('.half.a'),hb=A.querySelector('.half.b');
-    ct.busy=gsap.timeline({onComplete:()=>{A.className='pslide';B.className='pslide on';gsap.set([ha,hb],{x:0,y:0,rotate:0});ct.busy=null}})
+    ct.busy=gsap.timeline({onComplete:()=>{A.className='pslide';B.className='pslide on';gsap.set([ha,hb],{x:0,y:0,xPercent:0,yPercent:0,rotate:0});ct.busy=null}})
       .add(()=>{kerf.style.strokeDashoffset=KL}).set(kerf,{opacity:1})
       .fromTo(kerf,{strokeDashoffset:()=>KL},{strokeDashoffset:0,duration:.28,ease:'power2.in'})
       .fromTo(B.querySelectorAll('img'),{scale:1.32},{scale:1.12,duration:1.1,ease:'expo.out'},.22)
@@ -1216,9 +1258,9 @@ function initScroll(){
 
   // 3. storm window opens
   gsap.timeline({scrollTrigger:{trigger:'#storm',start:'top top',end:'bottom bottom',scrub:1}})
-    .fromTo('#stormPh',{clipPath:'inset(16% 22% 16% 22% round 34px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'},0)
+    .fromTo('#stormPh',{clipPath:()=>innerWidth<820?'inset(10% 4% 10% 4% round 24px)':'inset(16% 22% 16% 22% round 34px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'},0)
     .fromTo('#stormImg',{scale:1.35},{scale:1,ease:'none'},0)
-    .from('.storm-copy>*',{y:70,opacity:0,stagger:.1,ease:'none',duration:.35},.25);
+    .from('.storm-copy>*',{y:70,opacity:0,stagger:.08,ease:'none',duration:.22},.12);
 
   // 4. tour grows from a window
   gsap.fromTo('#viewer',{scale:.62,borderRadius:'60px'},{scale:1,borderRadius:'34px',ease:'none',scrollTrigger:{trigger:'.vshell',start:'top bottom',end:'center center',scrub:true}});
@@ -1231,9 +1273,10 @@ function initScroll(){
   $('#mnum').style.backgroundImage=`url(${'images/homesite.jpg'})`;
   gsap.fromTo('#mnum',{scale:1.6,backgroundPosition:'center 20%'},{scale:1,backgroundPosition:'center 70%',ease:'none',scrollTrigger:{trigger:'#reviews',start:'top bottom',end:'top 15%',scrub:true}});
 
-  // 7. map: from region to Lufkin
-  buildMap();
-  gsap.fromTo('#mapinner',{scale:.62},{scale:1.08,ease:'none',scrollTrigger:{trigger:'#mapwrap',start:'top bottom',end:'bottom 70%',scrub:true}});
+  // 7. map: lies flat as it scrolls in
+  liveTopo($('#mapTopo'),'rgba(217,242,74,.11)',5);
+  gsap.fromTo('#mapTilt',{rotateX:56,scale:.84,y:80},{rotateX:0,scale:1,y:0,ease:'none',scrollTrigger:{trigger:'#mapwrap',start:'top bottom',end:'top 15%',scrub:true}});
+  gsap.from('#map .town',{opacity:0,duration:.6,stagger:.04,scrollTrigger:{trigger:'#mapwrap',start:'top 55%'}});
 
   // 8. finale zoom-parallax
   const scales=[4,5,6,5,6,8,9];
@@ -1260,18 +1303,43 @@ function initScroll(){
   const navEl=$('#nav'),navTick=()=>{navEl.classList.toggle('solid',scrollY>40);navEl.classList.toggle('ondark',scrollY<=40)};addEventListener('scroll',navTick,{passive:true});navTick();
 }
 
+const LABEL={Hudson:'up',Diboll:'down','Apple Springs':'up',Groveton:'down',Lovelady:'down',Huntington:'right',Zavalla:'right'};
+const MAP={pts:[['Nacogdoches',5,20],['Diboll',215,11],['Hudson',275,6],['Huntington',95,12],['Zavalla',120,20],['Apple Springs',230,25],['Corrigan',190,31],['Groveton',240,36],['Crockett',285,45],['Lovelady',258,47],['Grapeland',305,46],['Alto',325,28],['Rusk',335,44],['Palestine',310,62],['Woodville',150,56],['Livingston',195,58],['San Augustine',70,50]],sel:-1};
 function buildMap(){
-  liveTopo($('#mapTopo'),'rgba(18,53,36,.24)',5);
-  const svg=$('#map'),C=[800,430],K=6.6;
-  const pts=[['Nacogdoches',5,20],['Diboll',215,11],['Hudson',275,6],['Huntington',95,12],['Zavalla',120,20],['Apple Springs',230,25],['Corrigan',190,31],['Groveton',240,36],['Crockett',285,45],['Lovelady',258,47],['Grapeland',305,46],['Alto',325,28],['Rusk',335,44],['Palestine',310,62],['Woodville',150,56],['Livingston',195,58],['San Augustine',70,50]];
-  let h='';[16,32,48,64].forEach(mi=>h+=`<circle cx="${C[0]}" cy="${C[1]}" r="${mi*K}" fill="none" stroke="rgba(46,106,69,.45)" stroke-dasharray="2 8"/>`);
-  pts.forEach(([n,b,m])=>{const a=(b-90)*Math.PI/180,x=C[0]+Math.cos(a)*m*K,y=C[1]+Math.sin(a)*m*K*.9,rt=x>=C[0],mx=(C[0]+x)/2+Math.sin(a)*26,my=(C[1]+y)/2-Math.cos(a)*26;
-    h+=`<path class="route" d="M${C[0]} ${C[1]} Q${mx} ${my} ${x} ${y}" fill="none" stroke="#123524" stroke-width="1.3" stroke-dasharray="4 6" opacity=".38"/>`;
-    h+=`<g class="town" opacity="0"><circle cx="${x}" cy="${y}" r="6" fill="#f6f8f2" stroke="#123524" stroke-width="2.2"/><text x="${rt?x+13:x-13}" y="${y+5}" text-anchor="${rt?'start':'end'}">${n}</text></g>`});
-  h+=`<g id="hq"><circle cx="${C[0]}" cy="${C[1]}" r="20" fill="none" stroke="#2e6a45" stroke-width="2"><animate attributeName="r" values="12;60" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="${C[0]}" cy="${C[1]}" r="12" fill="#d9f24a" stroke="#123524" stroke-width="3"/><rect x="${C[0]-50}" y="${C[1]+22}" width="100" height="34" rx="17" fill="#123524"/><text x="${C[0]}" y="${C[1]+44}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="16" fill="#d9f24a">Lufkin</text></g>`;
-  svg.innerHTML=h;
-  gsap.to('.town',{opacity:1,duration:.6,stagger:.05,scrollTrigger:{trigger:'#mapwrap',start:'top 65%'}});
+  const stage=$('#mapStage'),svg=$('#map'),w=stage.clientWidth,h=stage.clientHeight;if(w<2||h<2)return;
+  const wide=w>900;MAP.w=w;MAP.h=h;MAP.C=[w*(wide?.62:.5),h*.5];MAP.K=Math.min(w*(wide?.34:.44),h*.46)/64;const C=MAP.C,K=MAP.K;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let s='';[16,32,48,64].forEach(mi=>s+=`<circle class="ring" cx="${C[0]}" cy="${C[1]}" r="${mi*K}"/><text class="ringl" x="${C[0]+6}" y="${C[1]-mi*K-6}">${mi} mi</text>`);
+  MAP.xy=[];
+  MAP.pts.forEach(([n,b,m],i)=>{const a=(b-90)*Math.PI/180,x=C[0]+Math.cos(a)*m*K,y=C[1]+Math.sin(a)*m*K*.92,rt=x>=C[0],mx=(C[0]+x)/2+Math.sin(a)*m*K*.12,my=(C[1]+y)/2-Math.cos(a)*m*K*.12;MAP.xy.push([x,y]);
+    s+=`<path class="route" id="rt${i}" d="M${C[0]} ${C[1]} Q${mx} ${my} ${x} ${y}"/>`;
+    if(!reduce)s+=`<circle class="comet" r="2.6"><animateMotion dur="${(2.6+m/14).toFixed(1)}s" begin="${(i*.37%3).toFixed(2)}s" repeatCount="indefinite"><mpath href="#rt${i}"/></animateMotion></circle>`;
+    s+=`<g class="town${w<640&&m<26?' tiny':''}" data-i="${i}" tabindex="0" role="button" aria-label="${n}, about ${m} miles from Lufkin"><circle class="dot" cx="${x}" cy="${y}" r="6"/><circle cx="${x}" cy="${y}" r="16" fill="transparent"/>${(()=>{const p=LABEL[n];if(p==='up')return `<text x="${x}" y="${y-13}" text-anchor="middle">${n}</text>`;if(p==='down')return `<text x="${x}" y="${y+23}" text-anchor="middle">${n}</text>`;return `<text x="${rt?x+13:x-13}" y="${y+5}" text-anchor="${rt?'start':'end'}">${n}</text>`})()}</g>`});
+  s+=`<g id="hq"><circle cx="${C[0]}" cy="${C[1]}" r="20" fill="none" stroke="#d9f24a" stroke-width="2"><animate attributeName="r" values="12;64" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.6s" repeatCount="indefinite"/></circle><circle cx="${C[0]}" cy="${C[1]}" r="11" fill="#d9f24a" stroke="#0c1d14" stroke-width="3"/><rect x="${C[0]-48}" y="${C[1]+20}" width="96" height="32" rx="16" fill="#d9f24a"/><text x="${C[0]}" y="${C[1]+41}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="15" fill="#123524">Lufkin</text></g>`;
+  svg.innerHTML=s;
+  svg.querySelectorAll('.town').forEach(g=>{const i=+g.dataset.i;g.addEventListener('click',()=>pickTown(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickTown(i)}})});
+  if(MAP.sel>=0)pickTown(MAP.sel,true);
 }
+function pickTown(i,instant){
+  const svg=$('#map'),z=$('#mapZoom');MAP.sel=i;
+  svg.querySelectorAll('.route').forEach((r,k)=>r.classList.toggle('on',k===i));svg.querySelectorAll('.town').forEach((t,k)=>t.classList.toggle('on',k===i));
+  $$('#townChips button').forEach(b=>b.classList.toggle('on',i>=0&&b.textContent===MAP.pts[i][0]));
+  $('#townReset').hidden=i<0;
+  if(i<0){$('#townRes').innerHTML='Our yard is at 165 Westview Dr, Lufkin. Pick a town to see the route from us to you.';gsap.to(z,{x:0,y:0,scale:1,duration:instant?0:1.3,ease:'expo.inOut'});return}
+  const [n,,m]=MAP.pts[i],[x,y]=MAP.xy[i],C=MAP.C,mx=(C[0]+x)/2,my=(C[1]+y)/2,d=Math.hypot(x-C[0],y-C[1]);
+  const wide=MAP.w>900,vx=wide?MAP.w*.64:MAP.w/2,vy=MAP.h/2,sc=clamp(Math.min(MAP.w*(wide?.5:.8),MAP.h*.7)/(d+90),1,2.4);
+  gsap.to(z,{x:vx-mx*sc,y:vy-my*sc,scale:sc,duration:instant?0:1.4,ease:'expo.inOut'});
+  $('#townRes').innerHTML=`Yes, we work in <b>${n}</b>, about ${m} miles from our Lufkin yard. Call or text for a free estimate.`;
+}
+function findTown(q){q=q.trim().toLowerCase();if(!q)return;
+  if(q==='lufkin'){pickTown(-1);$('#townRes').innerHTML='<b>Lufkin</b> is home. Our yard is at 165 Westview Dr.';return}
+  let i=MAP.pts.findIndex(p=>p[0].toLowerCase()===q);if(i<0)i=MAP.pts.findIndex(p=>p[0].toLowerCase().startsWith(q));
+  if(i>=0)pickTown(i);else{pickTown(-1);const safe=q.replace(/[<>&"]/g,'');$('#townRes').innerHTML=`${safe.charAt(0).toUpperCase()+safe.slice(1)} isn't on our usual list, but we often travel further. <b>Call and ask</b>, any hour.`}}
+$('#townForm').addEventListener('submit',e=>{e.preventDefault();findTown($('#townIn').value)});
+$('#townIn').addEventListener('change',()=>findTown($('#townIn').value));
+$$('#townChips button').forEach(b=>b.addEventListener('click',()=>{$('#townIn').value=b.textContent;findTown(b.textContent)}));
+$('#townReset').addEventListener('click',()=>{$('#townIn').value='';pickTown(-1)});
+{let lw=-1;new ResizeObserver(()=>{const w=$('#mapStage').clientWidth;if(w<2||w===lw)return;lw=w;buildMap()}).observe($('#mapStage'))}
 
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
 
