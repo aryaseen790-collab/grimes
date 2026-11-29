@@ -452,25 +452,36 @@ footer a:hover{color:var(--hivis)}
 
 /* hero v2: forest background, flow layout */
 .hero-pin{background:#0f2418}
-.hero-ui{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:92px var(--pad) clamp(20px,5vh,48px);color:#fff}
+.hero-ui{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:92px var(--pad) clamp(20px,5vh,48px);color:var(--pine)}
 .h-wordbox{min-height:0;pointer-events:none!important}
 .h-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 30px;flex-wrap:wrap}
 .h-copy{position:static;max-width:620px}
-.h-copy h1{color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hero-ui .btn-line{color:#fff}.hero-ui .btn-line::after{background:rgba(255,255,255,.14)}
+.h-copy h1{color:var(--pine)}
+.hero-ui .btn-line{color:var(--pine)}
 .h-rate{position:static;text-align:right;margin-right:76px}
-.h-rate .s{color:var(--hivis)}.h-rate p{color:rgba(255,255,255,.75)}
-.h-cue{position:static;transform:none;color:rgba(255,255,255,.8);align-self:flex-end;margin-bottom:12px}
-.hero-pin .alt{color:#fff}
-.hero-pin .alt .scale{background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 12px);opacity:.5}
-.hero-pin .alt .scale::after{background:repeating-linear-gradient(0deg,#fff 0 1.5px,transparent 1.5px 60px)}
-.hero-pin .alt .cap{color:rgba(255,255,255,.7)}
+.h-rate .s{color:var(--pine)}.h-rate p{color:rgba(18,53,36,.75)}
+.h-cue{position:static;transform:none;color:rgba(18,53,36,.75);align-self:flex-end;margin-bottom:12px}
+.hero-pin .alt{color:var(--pine)}.hero-pin.dark .alt{color:#fff}
+.hero-pin .alt .scale{background:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 12px);opacity:.5}
+.hero-pin .alt .scale::after{background:repeating-linear-gradient(0deg,currentColor 0 1.5px,transparent 1.5px 60px)}
+.hero-pin .alt .cap{color:currentColor;opacity:.7}
 nav.ondark:not(.solid){color:#fff}
 nav.ondark:not(.solid) .live{color:rgba(255,255,255,.8)}
 nav.ondark:not(.solid) .links a:hover{background:rgba(255,255,255,.12)}
 @media(max-width:1180px){.h-cue{display:none}}
 @media(max-width:820px){.hero-ui{padding-top:84px}.h-rate{display:none}.h-copy h1{font-size:clamp(22px,5.4vw,30px)}.h-copy .ctas{margin-top:16px}.h-copy .btn{height:50px;padding:0 22px;font-size:15px}}
 @media(max-height:620px) and (max-width:820px){.h-copy .ctas .btn-line{display:none}}
+
+.h-caps{position:absolute;inset:0;pointer-events:none;z-index:2}
+.h-cap{position:absolute;transform:translateX(-50%);text-align:center;font-size:14px;line-height:1.3;font-weight:500;color:var(--pine);padding:6px 10px;border-radius:12px;transition:background .35s,color .35s;width:max-content}
+.h-cap b{font-weight:800;font-size:1.15em}
+.h-cap.on{background:var(--pine);color:var(--hivis)}
+.h-lab b{font-weight:800}
+@media(min-width:901px){.h-lab{display:none}}
+@media(max-width:900px){.h-caps{display:none}}
+.h-lab{background:var(--pine);color:var(--hivis)}
+/* FAQ on phones: no pinned column, photo after the questions */
+@media(max-width:900px){.faq-side{position:static}.faq-side .ph{display:none}.faq-list{margin-top:8px}.qa button{font-size:20px;padding:22px 0}.qa .ans p{padding:0 8px 22px 0;font-size:16px}.faq-ph-m{display:block!important;margin-top:28px;aspect-ratio:4/3;border-radius:24px;overflow:hidden}.faq-ph-m img{width:100%;height:100%;object-fit:cover}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.fallback #loader{display:none}
 html.fallback body{overflow:auto}
@@ -511,12 +522,13 @@ html.fallback .h-shade{opacity:1;background:linear-gradient(0deg,rgba(8,20,13,.8
       <div class="h-bottom">
         <div class="h-copy">
           <h1>Tree removal and land clearing for Lufkin and the Piney Woods.</h1>
-          <div class="ctas"><a href="#contact" class="btn btn-hv">Get a free estimate</a><a href="tel:+19366355679" class="btn btn-line">Call (936) 635-5679</a></div>
+          <div class="ctas"><a href="#contact" class="btn btn-pine">Get a free estimate</a><a href="tel:+19366355679" class="btn btn-line">Call (936) 635-5679</a></div>
         </div>
         <div class="h-cue"><i></i>Point at a letter to see the job, or scroll to fly down</div>
         <div class="h-rate"><div class="n display">5.0</div><div class="s" aria-hidden="true">★★★★★</div><p>236 Google reviews</p></div>
       </div>
-      <div class="h-lab" id="hLab" aria-live="polite"><span id="hLabT">Tree removal</span></div>
+      <div class="h-caps" id="hCaps" aria-hidden="true"></div>
+      <div class="h-lab" id="hLab" aria-live="polite"><span id="hLabT">Clearing land</span></div>
     </div>
     <div class="alt" id="alt" aria-hidden="true"><div class="scale"></div><div class="mark" id="altMark"><b id="altV">1,200 ft</b><i></i></div><div class="cap">Altitude</div></div>
     <div class="h-land" id="hLand">
@@ -672,6 +684,7 @@ html.fallback .h-shade{opacity:1;background:linear-gradient(0deg,rgba(8,20,13,.8
       <div class="qa"><button aria-expanded="false">What happens to the wood and brush?<span class="pm"></span></button><div class="ans"><p>Cleanup is part of every job. If you'd like to keep firewood or mulch, tell us at the estimate and we'll plan for it.</p></div></div>
       <div class="qa"><button aria-expanded="false">How soon can you start?<span class="pm"></span></button><div class="ans"><p>It depends on the job and the weather. Storm calls come first. For planned work, we'll give you a date when we give you the estimate.</p></div></div>
       <div class="qa"><button aria-expanded="false">Do you work outside Lufkin?<span class="pm"></span></button><div class="ans"><p>Yes. We regularly work across Angelina, Nacogdoches, Polk, Trinity and Cherokee counties, including Diboll, Huntington, Zavalla, Alto, Rusk, Crockett, Livingston and San Augustine.</p></div></div>
+      <div class="faq-ph-m" style="display:none"><img src="images/stump.jpg" alt="Stump grinder working on a pine stump"></div>
     </div>
   </div>
 </section>
@@ -803,14 +816,15 @@ const tickClock=()=>{const t=fmt.format(new Date());$('#clk').textContent=t;cons
 
 /* ---------- HERO: every letter is a window onto a different job ---------- */
 const mc=$('#mask'),mg=mc.getContext('2d');let heroOff,W=0,H=0,word='CLEARED';const zoom={s:1,mx:0,my:0};
+// each letter of CLEARED is the first letter of what it shows
 const JOBS=[
-  {src:'images/removal.jpg',t:'Tree removal',go:['#services',0]},
-  {src:'images/hero.jpg',t:'Land clearing',go:['#services',1]},
-  {src:'images/stump.jpg',t:'Stump grinding',go:['#services',2]},
-  {src:'images/storm.jpg',t:'Storm response',go:['#services',3]},
-  {src:'images/mulcher.jpg',t:'Brush mulching',go:['#services',4]},
-  {src:'images/homesite.jpg',t:'Build-ready land',go:['#services',5]},
-  {src:'images/tour-before.jpg',t:'Free lot walk',go:['#tour',0]}];
+  {src:'images/hero.jpg',t:'Clearing land',go:['#services',1]},
+  {src:'images/removal.jpg',t:'Limb and tree removal',go:['#services',0]},
+  {src:'images/storm.jpg',t:'Emergency storm work',go:['#services',3]},
+  {src:'images/mulcher.jpg',t:'Acreage mulching',go:['#services',4]},
+  {src:'images/stump.jpg',t:'Root and stump grinding',go:['#services',2]},
+  {src:'images/tour-before.jpg',t:'Estimates, always free',go:['#contact',0]},
+  {src:'images/tour-after.jpg',t:'Debris haul-off',go:['#process',3]}];
 JOBS.forEach(j=>{j.img=new Image();j.img.src=j.src;j.img.onload=()=>drawHero();j.h=0});
 const letterCv=[...Array(7)].map(()=>document.createElement('canvas'));
 const heroBg=new Image();heroBg.src='images/canopy.jpg';heroBg.onload=()=>heroSetup();
@@ -833,6 +847,10 @@ function drawHero(){if(!W||!heroOff||!heroOff.width)return;const g=mg;g.setTrans
   // the forest, drifting slowly like drone footage, scaled with the dive
   const dx=reduce?0:Math.sin(tHero*.06)*W*.025,dy=reduce?0:Math.cos(tHero*.05)*H*.022;
   g.save();g.translate(ox,oy);g.scale(s,s);g.translate(-ox,-oy);g.drawImage(heroOff,-W*.04+dx,-H*.04+dy,W*1.08,H*1.08);
+  g.restore();
+  // bright hi-vis wash so the letters read instantly; it fades away as you start to scroll
+  const wash=.9*(1-clamp(scrollY/(innerHeight*.75)));if(wash>.005){g.fillStyle=`rgba(217,242,74,${wash})`;g.fillRect(0,0,W,H)}
+  g.save();g.translate(ox,oy);g.scale(s,s);g.translate(-ox,-oy);
   // cleared-dirt edge around every letter, with the tree line's shadow
   g.font=`800 ${fs}px ${FONT}`;g.letterSpacing='-0.005em';g.lineJoin='round';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=fs*.06;g.shadowOffsetY=fs*.02;
   g.strokeStyle='rgba(40,20,8,.5)';g.lineWidth=fs*.05;g.strokeText(word,x0,base);g.shadowColor='transparent';g.strokeStyle='#8f4524';g.lineWidth=fs*.026;g.strokeText(word,x0,base);
@@ -854,28 +872,33 @@ function drawHero(){if(!W||!heroOff||!heroOff.width)return;const g=mg;g.setTrans
     if(mix<1&&j.img.naturalWidth){const iw=j.img.naturalWidth,ih=j.img.naturalHeight,z=1.1+e*.12,sc=Math.max(bw/iw,bh/ih)*z,w=iw*sc,h=ih*sc;
       const pan=reduce?0:Math.sin(tHero*.35+i*1.7)*bw*.04;c.globalAlpha=1;c.drawImage(j.img,bx+(bw-w)/2+hx*.3+pan,by+(bh-h)/2+hy*.3,w,h)}
     // as the dive starts, every letter melts into the one aerial clearing photo underneath
-    if(mix>0){if(mix<1)c.globalCompositeOperation='source-atop';c.globalAlpha=mix;coverDraw(c,JOBS[1].img,hz,hx,hy);c.globalAlpha=1}
+    if(mix>0){if(mix<1)c.globalCompositeOperation='source-atop';c.globalAlpha=mix;coverDraw(c,JOBS[0].img,hz,hx,hy);c.globalAlpha=1}
     c.globalCompositeOperation='source-over';
     const peak=Math.max(...JOBS.map(q=>q.h)),dim=hov>=0&&s<1.02?(i===hov?1:1-peak*.42):1;
     g.globalAlpha=dim;g.drawImage(cv,x1,y1,x2-x1,y2-y1);g.globalAlpha=1;
     if(i===hov&&s<1.02){hLab.style.left=(lx+lw/2)+'px';hLab.style.top=(base+fs*.07)+'px'}
+    if(caps[i]){caps[i].style.left=(lx+lw/2)+'px';caps[i].style.top=(base+fs*.075)+'px';caps[i].style.maxWidth=Math.max(90,lw*1.05)+'px';caps[i].style.display=i<word.length?'':'none'}
   }
 }
 // pointing at a letter
-const hLab=$('#hLab'),hLabT=$('#hLabT');
+const hLab=$('#hLab'),hLabT=$('#hLabT'),capBox=$('#hCaps');
+const caps=JOBS.map(j=>{const d=document.createElement('div');d.className='h-cap';d.innerHTML=`<b>${j.t[0]}</b>${j.t.slice(1)}`;capBox.appendChild(d);return d});
+const lab=t=>`<b>${t[0]}</b>${t.slice(1)}`;
 function setHover(i){if(i===hov)return;hov=i;JOBS.forEach((j,k)=>gsap.to(j,{h:k===i?1:0,duration:.6,ease:'expo.out',onUpdate:drawHero}));
-  if(i<0||zoom.s>1.2){hLab.classList.remove('on');return}
-  const l=L[i];if(!l)return;hLabT.textContent=JOBS[i].t;hLab.style.left=(l.x+l.w/2)+'px';hLab.style.top=(baseY+fsCur*.1)+'px';hLab.classList.add('on')}
+  if(i<0||zoom.s>1.2){hLab.classList.remove('on');caps.forEach(c=>c.classList.remove('on'));return}
+  caps.forEach((c,k)=>c.classList.toggle('on',k===i));const l=L[i];if(!l)return;hLabT.innerHTML=lab(JOBS[i].t);hLab.style.left=(l.x+l.w/2)+'px';hLab.style.top=(baseY+fsCur*.1)+'px';hLab.classList.add('on')}
 function letterAt(x,y){if(zoom.s>1.05||y<baseY-ascCur-20||y>baseY+20)return -1;for(let i=0;i<L.length;i++)if(x>=L[i].x&&x<=L[i].x+L[i].w)return i;return -1}
 mc.style.pointerEvents='auto';
 const heroUIel=$('#heroUI');
 $('#heroPin').addEventListener('pointermove',e=>{const r=mc.getBoundingClientRect(),i=letterAt(e.clientX-r.left,e.clientY-r.top);lastPointer=performance.now();mc.classList.toggle('pick',i>=0);if(i>=0)setHover(i);else if(hov>=0&&performance.now()-autoT>50)setHover(-1)});
 $('#heroPin').addEventListener('pointerleave',()=>{setHover(-1)});
 mc.addEventListener('click',e=>{const r=mc.getBoundingClientRect(),i=letterAt(e.clientX-r.left,e.clientY-r.top);if(i<0)return;const [sel,k]=JOBS[i].go,el=$(sel);
+  if(sel==='#process'){const y=el.offsetTop+(el.offsetHeight-innerHeight)*.88;lenis.scrollTo?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'});return}
   if(sel==='#services'){const y=el.offsetTop+(el.offsetHeight-innerHeight)*(k?(k-1+.62)/5:0)+2;lenis.scrollTo?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'})}else lenis.scrollTo(el,{duration:1.6})});
 // nobody pointing? walk the highlight across the letters so all seven jobs get shown
 setInterval(()=>{if(reduce||zoom.s>1.05||performance.now()-lastPointer<4000||document.hidden)return;autoI=(autoI+1)%word.length;autoT=performance.now();setHover(autoI)},2300);
 let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe(mc);
+addEventListener('scroll',()=>{if(scrollY<innerHeight*1.2)drawHero()},{passive:true});
 (function heroLoop(t){requestAnimationFrame(heroLoop);if(reduce||!heroVis||document.hidden)return;tHero=(t||0)/1000;if(zoom.s<1.02)drawHero()})();
 let rzT,lastW=-1;new ResizeObserver(()=>{const w=mc.clientWidth;if(w<2)return;if(TOUCH&&w===lastW&&W)return;if(!TOUCH&&w===lastW&&mc.clientHeight===H)return;lastW=w;clearTimeout(rzT);rzT=setTimeout(()=>{heroSetup();rs()},W?150:0)}).observe(mc);
 new ResizeObserver(()=>drawHero()).observe(wbox);
@@ -1230,7 +1253,7 @@ function initScroll(){
     .to('#toPanel',{opacity:1,y:0,duration:.2,ease:'power2.out'},.78);
 
   liveTopo($('#ctaTopo'),'#d9f24a',21);
-  const navEl=$('#nav'),navTick=()=>{navEl.classList.toggle('solid',scrollY>40);navEl.classList.toggle('ondark',scrollY<=40)};addEventListener('scroll',navTick,{passive:true});navTick();
+  const navEl=$('#nav'),navTick=()=>navEl.classList.toggle('solid',scrollY>40);addEventListener('scroll',navTick,{passive:true});navTick();
 }
 
 function buildMap(){
