@@ -848,6 +848,11 @@ function drawHero(){if(!W||!heroOff||!heroOff.width)return;const g=mg;g.setTrans
   // the forest, drifting slowly like drone footage, scaled with the dive
   const dx=reduce?0:Math.sin(tHero*.06)*W*.025,dy=reduce?0:Math.cos(tHero*.05)*H*.022;
   g.save();g.translate(ox,oy);g.scale(s,s);g.translate(-ox,-oy);g.drawImage(heroOff,-W*.04+dx,-H*.04+dy,W*1.08,H*1.08);
+  g.restore();
+  // as the visitor scrolls, the forest drops back: a deep pine tint plus a soft vignette
+  {const dk=clamp(scrollY/(innerHeight*.6));if(dk>.003){g.fillStyle=`rgba(8,22,14,${.62*dk})`;g.fillRect(0,0,W,H);
+    const vg=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.25,W/2,H*.45,Math.hypot(W,H)*.62);vg.addColorStop(0,'rgba(4,12,8,0)');vg.addColorStop(1,`rgba(4,12,8,${.55*dk})`);g.fillStyle=vg;g.fillRect(0,0,W,H)}}
+  g.save();g.translate(ox,oy);g.scale(s,s);g.translate(-ox,-oy);
   // cleared-dirt edge around every letter, with the tree line's shadow
   g.font=`800 ${fs}px ${FONT}`;g.letterSpacing='-0.005em';g.lineJoin='round';g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=fs*.06;g.shadowOffsetY=fs*.02;
   g.strokeStyle='rgba(40,20,8,.5)';g.lineWidth=fs*.05;g.strokeText(word,x0,base);g.shadowColor='transparent';g.strokeStyle='#8f4524';g.lineWidth=fs*.026;g.strokeText(word,x0,base);
